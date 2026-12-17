@@ -1,4 +1,4 @@
-const CACHE_NAME = "nubaria-shell-v21";
+const CACHE_NAME = "nubaria-shell-v22";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -13,6 +13,8 @@ const APP_SHELL = [
   "./src/js/money.js",
   "./src/js/backup.js",
   "./src/js/balance.js",
+  "./src/js/cards.js",
+  "./src/js/credits.js",
   "./icons/nubaria.svg"
 ];
 
