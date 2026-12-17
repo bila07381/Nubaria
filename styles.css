@@ -47,3 +47,7 @@
 .nubaria-modal-actions button{min-height:42px}
 .nubaria-modal .danger-button{background:#a93246!important;border-color:#a93246!important;color:white!important}
 @media(max-width:480px){.nubaria-modal{padding:22px}.nubaria-modal-actions button{flex:1}}
+
+
+/* Copias de seguridad y restauración */
+.backup-screen{display:grid;gap:18px;max-width:850px}.backup-panel{display:grid;gap:13px}.backup-panel h2,.backup-panel h3{margin:0;color:var(--text)}.backup-panel>p:not(.eyebrow){margin:0;color:var(--muted);line-height:1.6}.backup-action{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;border-top:1px solid var(--line)}.backup-action>div{display:grid;gap:5px}.backup-action small,.backup-preview small{display:block;color:var(--muted);line-height:1.6}.backup-file-label{display:grid;gap:8px;color:var(--muted);font-size:13px;font-weight:600}.backup-file-label input{width:100%;padding:12px;border:1px dashed var(--line);border-radius:11px;background:var(--surface-2);color:var(--text)}.backup-preview{display:grid;gap:5px;padding:13px;border-radius:11px;background:var(--surface-2);color:var(--text);font-size:13px;overflow-wrap:anywhere}.backup-panel button:disabled{opacity:.55;cursor:not-allowed}@media(max-width:600px){.backup-action{align-items:stretch;flex-direction:column}.backup-action button{width:100%}}
