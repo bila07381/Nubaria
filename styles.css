@@ -275,3 +275,11 @@ body{background:radial-gradient(ellipse at 75% -15%,#26365b55,transparent 42%),v
 :root[data-theme="light"] .module-intro h2,:root[data-theme="light"] .module-total strong{color:#1b2b45}
 :root[data-theme="light"] .module-intro p,:root[data-theme="light"] .module-total span{color:#536987}
 :root[data-theme="light"] .module-total{background:#ffffff90;border-color:#ffffff}
+
+/* Detalles de interacción: respuestas sutiles y accesibles */
+.primary-button,.secondary-button,.nav-link,.shortcut-card,.hero-cta{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+.primary-button:hover,.hero-cta:hover{transform:translateY(-1px);box-shadow:0 8px 22px #0002}
+.secondary-button:hover,.nav-link:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 65%,transparent);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.income-form input:focus,.fixed-form input:focus,.payment-form input:focus,.module-form input:focus,.module-form select:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 15%,transparent)}
