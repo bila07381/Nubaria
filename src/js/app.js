@@ -3,6 +3,7 @@ import { mountIncomes } from "./incomes.js";
 import { mountFixedExpenses } from "./fixed-expenses.js?v=2";
 import { mountPayments } from "./payments.js?v=2";
 import { mountBackup } from "./backup.js";
+import { mountBalance } from "./balance.js";
 
 const screenNames = {
   inicio: "Inicio",
@@ -43,7 +44,7 @@ function showScreen(screen) {
     mountFixedExpenses(content);
   } else if (name === "pagos") {
     mountPayments(content);
-  } else if (name === "configuracion") {
+  } else if (name === "balance") {\n    mountBalance(content);\n  } else if (name === "configuracion") {
     mountBackup(content);
   } else if (name === "inicio") {
     content.innerHTML = `
