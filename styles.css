@@ -159,3 +159,119 @@ body{background:radial-gradient(ellipse at 75% -15%,#26365b55,transparent 42%),v
  .topbar-title{padding-left:8px}
  .topbar-title h1{font-size:19px}
 }
+
+
+/* Nubaria: navegación móvil, tarjetas, créditos y balance visual */
+.topbar-leading{display:flex;align-items:center;gap:18px;min-width:0}
+.topbar-brand{display:flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;font:800 17px Manrope,sans-serif;letter-spacing:-.5px;white-space:nowrap}
+.topbar-brand img{width:34px;height:34px;object-fit:contain}
+.topbar-title{min-width:0}
+.balance-category-panel{margin:18px 0}
+.balance-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.balance-panel-heading h3{font:700 18px Manrope,sans-serif;margin:0}
+.balance-category-total{font:700 14px Manrope;color:var(--text)}
+.balance-category-layout{display:grid;grid-template-columns:minmax(150px,.8fr) 1.4fr;align-items:center;gap:25px}
+.balance-donut{width:min(100%,210px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:auto;position:relative}
+.balance-donut:before{content:"";position:absolute;inset:19%;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.balance-donut>div{position:relative;display:grid;text-align:center;gap:2px}
+.balance-donut strong{font:800 25px Manrope}
+.balance-donut small{font-size:11px;color:var(--muted)}
+.balance-legend{display:grid;gap:3px}
+.balance-legend-row{display:grid;grid-template-columns:10px minmax(70px,1fr) auto 36px;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.balance-legend-row i{width:9px;height:9px;border-radius:50%;background:var(--legend-color)}
+.balance-legend-row span{color:var(--muted);overflow-wrap:anywhere}
+.balance-legend-row strong{font-size:12px;font-variant-numeric:tabular-nums}
+.balance-legend-row small{text-align:right;color:var(--muted)}
+.balance-empty-note,.module-note{color:var(--muted);font-size:12px;line-height:1.6}
+.finance-module{display:grid;gap:20px}
+.module-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 27px;border-radius:20px;background:linear-gradient(115deg,#172b4a,#1d4053);border:1px solid #345078;box-shadow:var(--shadow)}
+.module-intro h2{font:800 25px Manrope,sans-serif;color:#fff;margin:0 0 7px}
+.module-intro p{color:#c4d2e5;margin:0;line-height:1.5;font-size:13px;max-width:540px}
+.section-kicker{display:block;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:1.5px;margin-bottom:7px}
+.module-intro .section-kicker{color:#a9c5ff}
+.module-total{min-width:210px;display:grid;gap:7px;padding:15px 17px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff20}
+.module-total span{color:#c4d2e5;font-size:11px}
+.module-total strong{color:#fff;font:800 21px Manrope}
+.module-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
+.module-form-panel h3,.module-section-title h3{font:700 17px Manrope;margin:0}
+.module-form{display:grid;gap:12px;margin-top:16px}
+.module-form label,.credit-pay-form label{display:grid;gap:7px;color:var(--muted);font-size:12px;font-weight:600}
+.module-form input,.module-form select,.credit-pay-form input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--text);font:inherit}
+.module-form [hidden]{display:none!important}
+.module-actions{display:flex;gap:9px;flex-wrap:wrap}
+.module-section-title{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.module-section-title>span{font-size:12px;color:var(--muted)}
+.card-list,.credit-list{display:grid;gap:13px}
+.card-account{padding:20px}
+.card-account-head,.card-account-title,.card-account-actions{display:flex;align-items:center;gap:12px}
+.card-account-head{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.card-chip{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#334e7c,#5476ad);color:white;font-size:22px}
+.card-account-title{flex:1;display:grid;gap:4px}
+.card-account-title strong{font:700 16px Manrope}
+.card-account-title small,.credit-card-head small{color:var(--muted);font-size:12px}
+.card-account-actions{gap:10px}
+.card-commitments{display:grid}
+.commitment-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:15px 0;border-bottom:1px solid var(--line)}
+.commitment-copy{display:grid;gap:5px;min-width:0}
+.commitment-copy>strong{font-size:14px;overflow-wrap:anywhere}
+.commitment-copy>small,.commitment-value small{font-size:11px;color:var(--muted)}
+.commitment-type{font-size:9px;letter-spacing:1px;font-weight:800;color:var(--blue)}
+.commitment-type.subscription{color:var(--green)}
+.commitment-value{text-align:right;display:grid;align-content:center;gap:4px}
+.commitment-value>strong{font:700 14px Manrope}
+.commitment-actions{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}
+.module-empty-note{color:var(--muted);font-size:12px}
+.module-empty{text-align:center;padding:35px 20px}
+.module-empty>span{font-size:28px;color:var(--blue)}
+.module-empty h3{font:700 17px Manrope;margin:10px 0 6px}
+.module-empty p{font-size:12px;color:var(--muted);margin:0}
+.module-note{margin:0}
+.credit-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.credit-form .module-actions{grid-column:1/-1}
+.credit-card{padding:20px}
+.credit-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.credit-card-head h3{font:700 17px Manrope;margin:5px 0}
+.credit-numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.credit-numbers>div{display:grid;gap:6px}
+.credit-numbers small{font-size:10px;color:var(--muted)}
+.credit-numbers strong{font:700 13px Manrope;overflow-wrap:anywhere}
+.credit-progress{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.credit-progress span{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--green))}
+.credit-next{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;font-size:12px;color:var(--muted)}
+.credit-pay-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding:15px;background:var(--surface-2);border-radius:13px}
+.credit-pay-form .module-actions{grid-column:1/-1}
+@media(max-width:800px){
+ .sidebar{position:sticky;top:0;z-index:5;padding:9px 10px;border-right:0;border-bottom:1px solid var(--line);gap:7px;flex-direction:row;align-items:center}
+ .sidebar nav{display:flex;flex:1;min-width:0;overflow-x:auto;gap:5px;scrollbar-width:thin}
+ .sidebar .nav-link{flex:0 0 auto;width:auto;white-space:nowrap;padding:9px 11px;font-size:12px}
+ .sidebar .settings-link{position:static;margin:0;flex:0 0 auto;padding:9px 10px;background:var(--surface-2)}
+ .sidebar .settings-link span:last-child{display:none}
+ .main-content{padding:20px 14px}
+ .topbar-leading{gap:10px}
+ .topbar-brand{font-size:14px;gap:5px}
+ .topbar-brand img{width:29px;height:29px}
+ .topbar h1{font-size:22px}
+ .module-intro{align-items:flex-start;flex-direction:column;padding:20px}
+ .module-total{width:100%;min-width:0}
+ .module-grid,.credit-form{grid-template-columns:1fr}
+ .credit-form .module-actions{grid-column:auto}
+ .credit-numbers{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:15px}
+ .balance-category-layout{grid-template-columns:1fr;gap:16px}
+ .balance-donut{width:170px}
+ .balance-legend-row{grid-template-columns:10px minmax(50px,1fr) auto 30px;gap:7px}
+ .card-account-head{flex-wrap:wrap}
+ .card-account-actions{margin-left:auto}
+ .credit-pay-form{grid-template-columns:1fr}
+ .credit-pay-form .module-actions{grid-column:auto}
+}
+@media(max-width:390px){
+ .sidebar .nav-link{padding:8px 9px;font-size:11px}
+ .sidebar .nav-icon{display:none}
+ .topbar-brand span{display:none}
+ .commitment-row{grid-template-columns:minmax(0,1fr) auto}
+ .commitment-actions{gap:10px}
+}
+:root[data-theme="light"] .module-intro{background:linear-gradient(115deg,#e6efff,#e2f4ef);border-color:#cdddf4}
+:root[data-theme="light"] .module-intro h2,:root[data-theme="light"] .module-total strong{color:#1b2b45}
+:root[data-theme="light"] .module-intro p,:root[data-theme="light"] .module-total span{color:#536987}
+:root[data-theme="light"] .module-total{background:#ffffff90;border-color:#ffffff}
