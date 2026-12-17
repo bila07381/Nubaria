@@ -4,6 +4,8 @@ import { mountFixedExpenses } from "./fixed-expenses.js?v=2";
 import { mountPayments } from "./payments.js?v=2";
 import { mountBackup } from "./backup.js";
 import { mountBalance } from "./balance.js";
+import { mountCards } from "./cards.js";
+import { mountCredits } from "./credits.js";
 
 const screenNames = {
   inicio: "Inicio", ingresos: "Ingresos", "gastos-fijos": "Gastos fijos",
@@ -54,6 +56,8 @@ function showScreen(screen) {
   if(name==="ingresos") mountIncomes(content);
   else if(name==="gastos-fijos") mountFixedExpenses(content);
   else if(name==="pagos") mountPayments(content);
+  else if(name==="tarjetas") mountCards(content);
+  else if(name==="creditos") mountCredits(content);
   else if(name==="balance") mountBalance(content);
   else if(name==="configuracion") mountBackup(content);
   else if(name==="inicio") mountHome();
