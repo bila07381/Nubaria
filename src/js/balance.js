@@ -84,6 +84,27 @@ export async function mountBalance(container) {
       .filter(item => item.balance > 0.004);
     const pendingTotal = sum(pendingItems.map(item => item.balance));
 
+    const categoryTotals = new Map();
+    for (const item of monthPayments) {
+      const category = item.category || "Sin categoría";
+      categoryTotals.set(category, (categoryTotals.get(category) || 0) + Number(item.amount || 0));
+    }
+    for (const item of fixedPayments) {
+      const category = item.category || "Sin categoría";
+      categoryTotals.set(category, (categoryTotals.get(category) || 0) + Number(item.amount || 0));
+    }
+    const categoryData = [...categoryTotals.entries()]
+      .map(([name, amount]) => ({ name, amount }))
+      .sort((a, b) => b.amount - a.amount);
+    const chartColors = ["#7798f8", "#55c6a0", "#f0b46b", "#d58be8", "#e58a9d", "#63b8d5", "#a6b77b"];
+    let chartAngle = 0;
+    const chartStops = categoryData.map((item, index) => {
+      const start = chartAngle;
+      chartAngle += expenseTotal > 0 ? item.amount / expenseTotal * 360 : 0;
+      return `${chartColors[index % chartColors.length]} ${start.toFixed(2)}deg ${chartAngle.toFixed(2)}deg`;
+    }).join(", ");
+
+
     const months = [
       currentMonth(),
       ...ingresos.map(item => item.date?.slice(0, 7)),
@@ -125,6 +146,14 @@ export async function mountBalance(container) {
           <div class="balance-line"><span>Gastos cotidianos</span><strong>${money.format(dailyExpenses)}</strong></div>
           <div class="balance-line"><span>Gastos fijos abonados</span><strong>${money.format(fixedPaid)}</strong></div>
           <div class="balance-line total"><span>Total de gastos</span><strong>${money.format(expenseTotal)}</strong></div>
+        </article>
+
+        <article class="panel balance-category-panel">
+          <div class="balance-panel-heading"><div><span class="section-kicker">DISTRIBUCIÓN</span><h3>¿A dónde fue tu dinero?</h3></div><span class="balance-category-total">${money.format(expenseTotal)}</span></div>
+          ${categoryData.length ? `<div class="balance-category-layout">
+            <div class="balance-donut" style="background:conic-gradient(${chartStops})"><div><strong>${categoryData.length}</strong><small>categorías</small></div></div>
+            <div class="balance-legend">${categoryData.map((item,index)=>`<div class="balance-legend-row"><i style="--legend-color:${chartColors[index % chartColors.length]}"></i><span>${escapeHTML(item.name)}</span><strong>${money.format(item.amount)}</strong><small>${expenseTotal>0?Math.round(item.amount/expenseTotal*100):0}%</small></div>`).join("")}</div>
+          </div>` : '<p class="balance-empty-note">Cuando registres pagos con categorías, vas a ver acá cómo se distribuyen tus gastos.</p>'}
         </article>
 
         <div class="balance-section-heading"><h3>Movimientos del mes</h3><span>${recentActivity.length} registrados</span></div>
