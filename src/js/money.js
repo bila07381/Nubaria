@@ -30,7 +30,7 @@ export function attachMoneyInput(input) {
     }
     let nextCaret = 0, seenDigits = 0;
     while (nextCaret < input.value.length && seenDigits < digitsBeforeCaret) {
-      if (/\\d/.test(input.value[nextCaret])) seenDigits++;
+      if (/\d/.test(input.value[nextCaret])) seenDigits++;
       nextCaret++;
     }
     if (digitsBeforeCaret === 0) nextCaret = 0;
