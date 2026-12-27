@@ -1,7 +1,7 @@
 import { openNubariaDB } from "./database.js";
 import { mountIncomes } from "./incomes.js";
-import { mountFixedExpenses } from "./fixed-expenses.js?v=2";
-import { mountPayments } from "./payments.js?v=2";
+import { mountFixedExpenses } from "./fixed-expenses.js";
+import { mountPayments } from "./payments.js";
 import { mountBackup } from "./backup.js";
 import { mountBalance } from "./balance.js";
 import { mountCards } from "./cards.js";
@@ -23,7 +23,6 @@ const themeToggle = document.querySelector("#theme-toggle");
 const money = new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2});
 const today = () => { const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
 const monthKey = today().slice(0,7);
-const monthEnd = monthKey + "-31";
 
 function readStore(tx,name) {
   return new Promise((resolve,reject) => {
