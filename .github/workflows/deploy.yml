@@ -23,6 +23,11 @@ jobs:
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
+      - name: Validar sintaxis de JavaScript
+        run: |
+          for file in src/js/*.js service-worker.js; do
+            node --input-type=module --check < "$file"
+          done
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
       - name: Preparar archivos de Nubaria
