@@ -6,6 +6,7 @@ import { mountBackup } from "./backup.js";
 import { mountBalance } from "./balance.js";
 import { mountCards } from "./cards.js";
 import { mountCredits } from "./credits.js";
+import { mountSettings } from "./settings.js";
 
 const screenNames = {
   inicio: "Inicio", ingresos: "Ingresos", "gastos-fijos": "Gastos fijos",
@@ -58,7 +59,7 @@ function showScreen(screen) {
   else if(name==="tarjetas") mountCards(content);
   else if(name==="creditos") mountCredits(content);
   else if(name==="balance") mountBalance(content);
-  else if(name==="configuracion") mountBackup(content);
+  else if(name==="configuracion") mountSettings(content);
   else if(name==="inicio") mountHome();
   else content.innerHTML=`<article class="screen-placeholder"><p class="eyebrow">PRÓXIMAMENTE</p><h2>${screenNames[name]}</h2><p>${descriptions[name]||"Estamos preparando esta sección para que sea tan simple y agradable como el resto de Nubaria."}</p></article>`;
   history.replaceState(null,"",`#${name}`);
