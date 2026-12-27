@@ -129,6 +129,17 @@ export async function mountBalance(container) {
           </label>
         </div>
 
+        <div class="balance-section-heading"><h3>Movimientos del mes</h3><span>${recentActivity.length} registrados</span></div>
+        <div class="balance-activity">
+          ${recentActivity.length ? recentActivity.map(item => `
+            <article class="balance-activity-row">
+              <span class="balance-activity-icon ${item.type}">${item.type === "income" ? "↗" : "↘"}</span>
+              <div><strong>${escapeHTML(item.concept)}</strong><small>${new Intl.DateTimeFormat("es-AR").format(new Date(item.date + "T12:00:00"))}</small></div>
+              <strong class="balance-activity-amount ${item.type}">${item.type === "income" ? "+" : "−"} ${money.format(item.amount)}</strong>
+            </article>`).join("") : '<div class="panel income-empty"><div class="empty-icon">▥</div><h3>Sin movimientos este mes</h3><p>Cuando registres ingresos y pagos, vas a ver acá el resumen.</p></div>'}
+        </div>
+
+
         <article class="balance-main-card">
           <span>Diferencia del mes</span>
           <strong class="${difference < 0 ? "negative" : "positive"}">${money.format(difference)}</strong>
@@ -155,16 +166,6 @@ export async function mountBalance(container) {
             <div class="balance-legend">${categoryData.map((item,index)=>`<div class="balance-legend-row"><i style="--legend-color:${chartColors[index % chartColors.length]}"></i><span>${escapeHTML(item.name)}</span><strong>${money.format(item.amount)}</strong><small>${expenseTotal>0?Math.round(item.amount/expenseTotal*100):0}%</small></div>`).join("")}</div>
           </div>` : '<p class="balance-empty-note">Cuando registres pagos con categorías, vas a ver acá cómo se distribuyen tus gastos.</p>'}
         </article>
-
-        <div class="balance-section-heading"><h3>Movimientos del mes</h3><span>${recentActivity.length} registrados</span></div>
-        <div class="balance-activity">
-          ${recentActivity.length ? recentActivity.map(item => `
-            <article class="balance-activity-row">
-              <span class="balance-activity-icon ${item.type}">${item.type === "income" ? "↗" : "↘"}</span>
-              <div><strong>${escapeHTML(item.concept)}</strong><small>${new Intl.DateTimeFormat("es-AR").format(new Date(item.date + "T12:00:00"))}</small></div>
-              <strong class="balance-activity-amount ${item.type}">${item.type === "income" ? "+" : "−"} ${money.format(item.amount)}</strong>
-            </article>`).join("") : '<div class="panel income-empty"><div class="empty-icon">▥</div><h3>Sin movimientos este mes</h3><p>Cuando registres ingresos y pagos, vas a ver acá el resumen.</p></div>'}
-        </div>
 
         <p class="balance-note">Las compras con tarjeta y las cuotas de créditos no se descuentan hasta que registres su pago. Los pagos parciales de gastos fijos se cuentan en la fecha en que los abonaste.</p>
       </section>`;
