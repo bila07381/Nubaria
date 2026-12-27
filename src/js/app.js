@@ -21,6 +21,7 @@ const title = document.querySelector("#screen-title");
 const content = document.querySelector("#screen-content");
 const nav = document.querySelector("#main-nav");
 const themeToggle = document.querySelector("#theme-toggle");
+const settingsShortcut = document.querySelector("#settings-shortcut");
 const money = new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2});
 const today = () => { const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
 const monthKey = today().slice(0,7);
@@ -67,6 +68,7 @@ function showScreen(screen) {
 }
 nav.addEventListener("click",event=>{const button=event.target.closest("[data-screen]");if(button)showScreen(button.dataset.screen);});
 document.querySelector(".settings-link").addEventListener("click",()=>showScreen("configuracion"));
+settingsShortcut.addEventListener("click",()=>showScreen("configuracion"));
 themeToggle.addEventListener("click",()=>{
   const root=document.documentElement;
   const next=root.dataset.theme==="light"?"dark":"light";
