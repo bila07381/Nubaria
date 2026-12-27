@@ -115,10 +115,10 @@ export async function mountBalance(container) {
     const monthOptions = [...new Set(months)].sort((a, b) => b.localeCompare(a));
 
     const recentActivity = [
-      ...monthIncomes.map(item => ({ date: item.date, concept: item.concept, amount: Number(item.amount || 0), type: "income" })),
-      ...monthPayments.map(item => ({ date: item.date, concept: item.concept, amount: Number(item.amount || 0), type: "expense" })),
-      ...fixedPayments.map(item => ({ date: item.date, concept: item.concept, amount: Number(item.amount || 0), type: "expense" }))
-    ].sort((a, b) => b.date.localeCompare(a.date));
+      ...monthIncomes.map(item => ({ date: item.date, createdAt: Number(item.createdAt || item.updatedAt || 0), concept: item.concept, amount: Number(item.amount || 0), type: "income" })),
+      ...monthPayments.map(item => ({ date: item.date, createdAt: Number(item.createdAt || item.updatedAt || 0), concept: item.concept, amount: Number(item.amount || 0), type: "expense" })),
+      ...fixedPayments.map(item => ({ date: item.date, createdAt: Number(item.createdAt || 0), concept: item.concept, amount: Number(item.amount || 0), type: "expense" }))
+    ].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
 
     container.innerHTML = `
       <section class="balance-screen">
