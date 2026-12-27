@@ -165,15 +165,22 @@ export async function mountPayments(container) {
     const categoryDialog = container.querySelector("#payment-category-dialog");
     const categoryForm = container.querySelector("#payment-category-form");
     const categoryInput = container.querySelector("#payment-new-category");
+    let lastCategory = categorySelect.value;
     const closeCategoryDialog = () => {
       categoryDialog.close();
-      categorySelect.value = "Sin categoría";
+      categorySelect.value = lastCategory;
     };
     categorySelect.addEventListener("change", () => {
-      if (categorySelect.value !== "__new__") return;
+      if (categorySelect.value !== "__new__") {
+        lastCategory = categorySelect.value;
+        return;
+      }
       categoryInput.value = "";
       categoryDialog.showModal();
       categoryInput.focus();
+    });
+    categoryDialog.addEventListener("cancel", () => {
+      categorySelect.value = lastCategory;
     });
     container.querySelector("#payment-category-cancel").addEventListener("click", closeCategoryDialog);
     categoryDialog.addEventListener("click", event => {
@@ -203,6 +210,7 @@ export async function mountPayments(container) {
         categorySelect.insertBefore(option, categorySelect.options[categorySelect.options.length - 1]);
       }
       categorySelect.value = category.name;
+      lastCategory = category.name;
       categoryDialog.close();
     });
 
