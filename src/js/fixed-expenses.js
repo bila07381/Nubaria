@@ -135,16 +135,19 @@ export async function mountFixedExpenses(container) {
                 <div class="fixed-row-meta"><span>Vence: ${dateLabel(item.dueDate)}</span><span>${escapeHTML(item.category || "Sin categoría")}</span></div>
                 <div class="fixed-progress"><span>Abonado: ${money.format(paid)}</span><span>Saldo: <strong>${money.format(balance)}</strong></span></div>
                 ${(item.payments || []).length ? `<details class="fixed-history"><summary>Ver ${item.payments.length} ${item.payments.length === 1 ? "pago registrado" : "pagos registrados"}</summary>${item.payments.slice().sort((a,b) => b.date.localeCompare(a.date)).map(payment => `<div class="fixed-payment-line"><span>${dateLabel(payment.date)}</span><strong>${money.format(payment.amount)}</strong></div>`).join("")}</details>` : ""}
-                ${payingId === item.id ? `
+                ${payingId === item.id && !item.creditId ? `
                   <form class="fixed-pay-form" data-pay-form="${escapeHTML(item.id)}">
                     <label>Importe a pagar<input name="paymentAmount" type="text" inputmode="decimal" autocomplete="off" value="${balance.toFixed(2).replace(".", ",")}" required></label>
                     <label>Fecha del pago<input name="paymentDate" type="date" value="${today()}" required></label>
                     <div><button class="primary-button" type="submit">Confirmar pago</button><button class="secondary-button" type="button" data-cancel-pay>Cancelar</button></div>
                   </form>` : ""}
                 <div class="fixed-row-actions">
-                  ${!isPaid(item) ? `<button type="button" class="primary-button small-button" data-pay="${escapeHTML(item.id)}">Registrar pago</button>` : ""}
-                  <button type="button" class="text-button" data-edit-fixed="${escapeHTML(item.id)}">Editar</button>
-                  <button type="button" class="text-button danger-text" data-delete-fixed="${escapeHTML(item.id)}">Eliminar</button>
+                  ${item.creditId
+                    ? '<small class="fixed-hint">Esta cuota se administra desde Créditos.</small>'
+                    : `${!isPaid(item) ? `<button type="button" class="primary-button small-button" data-pay="${escapeHTML(item.id)}">Registrar pago</button>` : ""}
+                       <button type="button" class="text-button" data-edit-fixed="${escapeHTML(item.id)}">Editar</button>
+                       <button type="button" class="text-button danger-text" data-delete-fixed="${escapeHTML(item.id)}">Eliminar</button>`}
+                </div>
                 </div>
               </article>`;
           }).join("") : '<div class="panel income-empty"><div class="empty-icon">▤</div><h3>No hay obligaciones registradas</h3><p>Cuando cargues una factura o cuota, va a aparecer acá.</p></div>'}
