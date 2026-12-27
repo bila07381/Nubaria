@@ -17,6 +17,8 @@ export function attachMoneyInput(input) {
   input.dataset.moneyAttached = "true";
   const format = () => {
     const current = input.value;
+    const caret = input.selectionStart ?? current.length;
+    const digitsBeforeCaret = digits(current.slice(0, caret)).length;
     if (!digits(current)) { input.value = ""; return; }
     if (current.includes(",")) {
       const [wholeRaw, centsRaw = ""] = current.split(",");
@@ -26,7 +28,13 @@ export function attachMoneyInput(input) {
     } else {
       input.value = grouped(digits(current));
     }
-    input.setSelectionRange(input.value.length, input.value.length);
+    let nextCaret = 0, seenDigits = 0;
+    while (nextCaret < input.value.length && seenDigits < digitsBeforeCaret) {
+      if (/\\d/.test(input.value[nextCaret])) seenDigits++;
+      nextCaret++;
+    }
+    if (digitsBeforeCaret === 0) nextCaret = 0;
+    input.setSelectionRange(nextCaret, nextCaret);
   };
   input.addEventListener("keydown", event => {
     if (event.key !== "." && event.key !== ",") return;
