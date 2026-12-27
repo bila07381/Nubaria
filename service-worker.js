@@ -1,4 +1,4 @@
-const CACHE_NAME = "nubaria-shell-v30";
+const CACHE_NAME = "nubaria-shell-v31";
 const APP_SHELL = [
   "./",
   "./index.html",
