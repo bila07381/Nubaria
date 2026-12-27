@@ -1,5 +1,5 @@
 import { openNubariaDB } from "./database.js";
-import { parseAmount, attachMoneyInput } from "./money.js";
+import { parseAmount } from "./money.js";
 import { showNubariaMessage, showNubariaConfirm } from "./dialogs.js";
 
 const money=new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:2});
@@ -61,7 +61,6 @@ export async function mountCards(container){
   const toggleType=()=>{container.querySelectorAll(".purchase-only").forEach(el=>el.hidden=typeSelect.value==="subscription")};
   typeSelect.addEventListener("change",toggleType);toggleType();
   if(editingItem){itemForm.elements.cardId.value=editingItem.cardId;itemForm.elements.type.value=editingItem.type;itemForm.elements.concept.value=editingItem.concept;itemForm.elements.amount.value=String(editingItem.amount).replace(".",",");itemForm.elements.installments.value=editingItem.installments||1;itemForm.elements.paidInstallments.value=editingItem.paidInstallments||0;itemForm.elements.startMonth.value=editingItem.startMonth||current;toggleType()}
-  attachMoneyInput(itemForm.querySelector("#card-item-amount"));
   itemForm.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(itemForm),card=cards.find(c=>c.id===String(f.get("cardId"))),type=String(f.get("type")),amount=parseAmount(f.get("amount")),concept=String(f.get("concept")||"").trim(),installments=type==="subscription"?0:Number(f.get("installments")),paid=type==="subscription"?0:Number(f.get("paidInstallments")),startMonth=String(f.get("startMonth")||"");if(!card||!concept||!Number.isFinite(amount)||amount<=0||!/^\d{4}-\d{2}$/.test(startMonth)||(type==="purchase"&&(!Number.isInteger(installments)||installments<1||paid<0||paid>installments))){await showNubariaMessage("Revisá el concepto, el importe y los datos de las cuotas.");return}
    const old=editingItem?.item;const amountHistory=[...(old?.amountHistory||[])];if(type==="subscription"&&old&&Number(old.amount)!==amount)amountHistory.push({amount:Number(old.amount),fromMonth:old.startMonth||current,untilMonth:monthNow()});const item={id:old?.id||id(),type,concept,amount,installments,paidInstallments:paid,startMonth,monthlyAmount:type==="subscription"?amount:amount/installments,amountHistory,createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
    await write("tarjetas",{...card,items:[...(card.items||[]).filter(x=>x.id!==item.id),item],updatedAt:Date.now()});editingItem=null;await render()});
