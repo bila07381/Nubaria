@@ -67,7 +67,6 @@ function showScreen(screen) {
   document.querySelector(".sidebar").classList.remove("nav-open");
 }
 nav.addEventListener("click",event=>{const button=event.target.closest("[data-screen]");if(button)showScreen(button.dataset.screen);});
-document.querySelector(".settings-link").addEventListener("click",()=>showScreen("configuracion"));
 settingsShortcut.addEventListener("click",()=>showScreen("configuracion"));
 themeToggle.addEventListener("click",()=>{
   const root=document.documentElement;
