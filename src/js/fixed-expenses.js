@@ -191,6 +191,7 @@ export async function mountFixedExpenses(container) {
           categoryDialog.close();
           categoryForm.removeEventListener("submit", onSubmit);
           container.querySelector("#fixed-category-cancel").removeEventListener("click", onCancel);
+          categoryDialog.removeEventListener("cancel", onCancel);
           resolve(value);
         };
         const onSubmit = event => { event.preventDefault(); finish(categoryInput.value.trim().slice(0, 40)); };
